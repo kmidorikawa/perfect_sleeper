@@ -14,8 +14,8 @@ sound1_path = "sound/pink_noise_cutoff_0.005.wav"
 sound2_path = "sound/1-04 海馬成長痛.mp3"
 sound3_path = "sound/kiki.wav"
 
-time1 = "07:00"  # ホワイトノイズを止める
-time2 = "07:05"  # アラーム開始
+time1 = "08:00"  # ホワイトノイズを止める
+time2 = "08:05"  # アラーム開始
 
 
 #-----------------------------------------------------
@@ -26,14 +26,14 @@ def parse_future_datetime(target_time_str):
     target = datetime.datetime.combine( now.date(), target_time)
 
     """日をまたいでる判定"""
-    if target <= now and (now - target).total_seconds() > 12 * 3600:
+    if target <= now : # and (now - target).total_seconds() > 12 * 3600:
         target += datetime.timedelta(days=1)
     return target
 
 def wait_until(target_datetime):
+    time.sleep(2) # stop_allが即呼ばれると正しく終了されないため、必ず最低限のwaitを入れる
     while datetime.datetime.now() < target_datetime:
         time.sleep(10)
-
 
 # ------
 def play_loop(path, volume):
